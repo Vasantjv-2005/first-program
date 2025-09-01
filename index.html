@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    form { margin-bottom: 20px; }
+    input { padding: 5px; font-size: 14px; }
+    button { padding: 5px 10px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px; border: 1px solid #ccc; margin-bottom: 5px; cursor: pointer; }
+    #log { margin-top: 20px; white-space: pre-line; border-top: 1px solid #ccc; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <form id="todo-form">
+    <input type="text" id="todo-input" placeholder="New task" required />
+    <button type="submit">Add Task</button>
+  </form>
+  <ul id="todo-list"></ul>
+  <div id="log">Log:</div>
+
+  <script>
+   const form=document.getElementById("todo-form");
+   const input=document.getElementById("todo-input");
+   const list=document.getElementById("todo-list");
+   const log=document.getElementById("log");
+   form.addEventListener("submit",function(a){
+    a.preventDefault();
+    const task=input.value.trim();
+    if(task!==''){
+      const li=document.createElement('li');
+      li.textContent=task;
+      list.appendChild(li);
+      log.textContent=log.textContent+\nAdded task: ${task};
+      input.value='';
+    }
+   });
+   list.addEventListener("click",function(a){
+    if(a.target.tagName==='LI'){
+      const task=a.target.textContent;
+      list.removeChild(a.target);
+      log.textContent=log.textContent+\nRemoved task: ${task};
+    }
+   });
+  </script>
+</body>
+</html>
